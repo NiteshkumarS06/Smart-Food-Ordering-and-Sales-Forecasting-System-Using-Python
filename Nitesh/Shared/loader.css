@@ -1,0 +1,79 @@
+/* Shared Food Loader Overlay */
+.food-loader-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(18, 18, 18, 0.85); /* Dark aesthetic with blur/opacity */
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.food-loader-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Pan Animation Container */
+.pan-loader {
+    width: 100px;
+    height: 100px;
+    position: relative;
+    animation: panToss 1.5s ease-in-out infinite;
+}
+
+.pan-svg {
+    width: 100%;
+    height: 100%;
+    stroke: #ffc72c; /* Theme primary color */
+    stroke-width: 5;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    overflow: visible;
+}
+
+/* Toss animation representing cooking action */
+@keyframes panToss {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px) rotate(-3deg); }
+    100% { transform: translateY(0); }
+}
+
+.food-toss {
+    stroke: #ffffff; /* White steam/ingredients */
+    stroke-width: 4;
+    animation: flavorToss 1.5s infinite ease-in-out;
+}
+
+@keyframes flavorToss {
+    0% { transform: translateY(0); opacity: 0; }
+    30% { opacity: 1; }
+    70% { transform: translateY(-20px); opacity: 0; }
+    100% { opacity: 0; }
+}
+
+.food-loader-text {
+    margin-top: 15px;
+    color: #ffc72c;
+    font-size: 1.2rem;
+    font-weight: 600;
+    font-family: 'Outfit', sans-serif;
+    letter-spacing: 1px;
+    animation: loaderPulse 1.5s infinite;
+}
+
+@keyframes loaderPulse {
+    0% { opacity: 0.5; }
+    50% { opacity: 1; }
+    100% { opacity: 0.5; }
+}

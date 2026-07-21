@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Checkout - McDonald's</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bootstrap CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../Shared/navbar.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div id="navbar-placeholder"></div>
+    </header>
+
+    <main class="content-wrapper container py-5">
+        <h1 class="mb-5 text-white display-5 fw-bold">Checkout</h1>
+
+        <div class="row g-5">
+            <!-- Left Column: Billing Details -->
+            <div class="col-lg-7">
+                <div class="billing-card p-4 rounded-4">
+                    <h4 class="text-white mb-4 border-bottom border-secondary pb-3">Billing Details</h4>
+                    <form id="billing-form">
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label for="fullName" class="form-label text-gray">Full Name</label>
+                                <input type="text" class="form-control premium-input" id="fullName"
+                                    placeholder="John Doe" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="email" class="form-label text-gray">Email</label>
+                                <input type="email" class="form-control premium-input" id="email"
+                                    placeholder="john@example.com" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="phone" class="form-label text-gray">Phone</label>
+                                <input type="tel" class="form-control premium-input" id="phone"
+                                    placeholder="+91 98765 43210" required>
+                            </div>
+
+                            <div class="col-12">
+                                <label for="address" class="form-label text-gray">Delivery Address</label>
+                                <textarea class="form-control premium-input" id="address" rows="3"
+                                    placeholder="Flat No, Street, City..." required></textarea>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="zip" class="form-label text-gray">Zip/Postal Code</label>
+                                <input type="text" class="form-control premium-input" id="zip" required>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Right Column: Order Summary & Payment -->
+            <div class="col-lg-5">
+                <div class="billing-card p-4 rounded-4 mb-4">
+                    <h4 class="text-white mb-4 border-bottom border-secondary pb-3">Order Summary</h4>
+                    <div id="order-summary-items" class="mb-3 custom-scrollbar"
+                        style="max-height: 300px; overflow-y: auto;">
+                        <!-- Items injected by JS -->
+                    </div>
+
+                    <div class="d-flex justify-content-between text-gray mt-3">
+                        <span>Subtotal</span>
+                        <span id="summary-subtotal">₹0</span>
+                    </div>
+                    <div class="d-flex justify-content-between text-gray">
+                        <span>Tax (5%)</span>
+                        <span id="summary-tax">₹0</span>
+                    </div>
+                    <hr class="border-secondary">
+                    <div class="d-flex justify-content-between text-white fs-4 fw-bold">
+                        <span>Total</span>
+                        <span id="summary-total" class="text-yellow">₹0</span>
+                    </div>
+                </div>
+
+                <div class="billing-card p-4 rounded-4">
+                    <h4 class="text-white mb-3">Payment Method</h4>
+                    <div class="d-flex flex-column gap-2 mb-4">
+                        <div class="form-check premium-radio p-3 rounded-3 border border-secondary">
+                            <input class="form-check-input" type="radio" name="paymentMethod" id="cod" checked>
+                            <label class="form-check-label text-white w-100 stretched-link" for="cod">
+                                Cash on Delivery
+                            </label>
+                        </div>
+                        <div class="form-check premium-radio p-3 rounded-3 border border-secondary">
+                            <input class="form-check-input" type="radio" name="paymentMethod" id="upi">
+                            <label class="form-check-label text-white w-100 stretched-link" for="upi">
+                                UPI / Online Payment
+                            </label>
+                        </div>
+                    </div>
+
+                    <button class="btn-place-order w-100 py-3 fs-5 fw-bold" onclick="placeOrder()">PLACE ORDER</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- UPI Payment Modal -->
+    <div class="modal fade" id="upiPaymentModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content bg-dark border-secondary text-white p-2">
+                <div class="modal-header border-bottom border-secondary">
+                    <h5 class="modal-title fw-bold">Complete UPI Payment</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center p-4">
+                    <p class="text-gray mb-4">Choose how you want to pay</p>
+
+                    <ul class="nav nav-pills nav-fill gap-2 p-1 bg-black rounded-3 mb-4" id="upiTab" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active premium-tab-btn" id="qr-tab" data-bs-toggle="tab"
+                                data-bs-target="#qr-tab-pane" type="button" role="tab" aria-controls="qr-tab-pane"
+                                aria-selected="true">Scan QR Code</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link premium-tab-btn" id="id-tab" data-bs-toggle="tab"
+                                data-bs-target="#id-tab-pane" type="button" role="tab" aria-controls="id-tab-pane"
+                                aria-selected="false">Enter UPI ID</button>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content" id="myTabContent">
+                        <!-- QR Code Tab -->
+                        <div class="tab-pane fade show active" id="qr-tab-pane" role="tabpanel" aria-labelledby="qr-tab"
+                            tabindex="0">
+                            <div class="bg-white p-3 rounded-4 d-inline-block mb-3">
+                                <!-- Placeholder for QR Code, you can replace the src with a real QR generator API or static image -->
+                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=mcdonalds@upi&pn=McDonalds&am=0"
+                                    alt="UPI QR Code" class="img-fluid rounded" id="dynamic-qr">
+                            </div>
+                            <p class="text-gray small">Scan with any UPI app</p>
+                        </div>
+
+                        <!-- UPI ID Tab -->
+                        <div class="tab-pane fade" id="id-tab-pane" role="tabpanel" aria-labelledby="id-tab"
+                            tabindex="0">
+                            <div class="mb-4 text-start">
+                                <label for="upiIdInput" class="form-label text-white">UPI ID</label>
+                                <input type="text" class="form-control premium-input text-center fs-5" id="upiIdInput"
+                                    placeholder="username@bank">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-3 justify-content-center mt-4">
+                        <button type="button" class="btn btn-outline-secondary w-50 py-2 fw-bold"
+                            data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-warning w-50 py-2 fw-bold" id="btn-pay-upi"
+                            onclick="processPayment()">Pay <span id="upi-pay-amount"></span></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bill Receipt Modal -->
+    <div class="modal fade" id="billReceiptModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content receipt-card text-dark p-2">
+                <div class="modal-body p-4">
+                    <div class="text-center mb-4 border-bottom border-2 border-dark pb-3 border-dashed">
+                        <div class="mb-2 text-success display-4">✓</div>
+                        <h3 class="fw-bold mb-1">MCDONALD'S</h3>
+                        <p class="mb-0 text-muted small">Order Payment Successful</p>
+                    </div>
+
+                    <div class="mb-4 text-center">
+                        <p class="small text-muted mb-1">Transaction ID</p>
+                        <h5 class="fw-bold font-monospace" id="receipt-txn-id">TXN123456789</h5>
+                    </div>
+
+                    <div class="receipt-details mb-4">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Customer Name</span>
+                            <span class="fw-bold" id="receipt-name">John Doe</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Date & Time</span>
+                            <span class="fw-bold" id="receipt-date">--</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Payment Method</span>
+                            <span class="fw-bold" id="receipt-method">--</span>
+                        </div>
+                    </div>
+
+                    <div class="border-top border-bottom border-2 border-dark border-dashed py-3 mb-4"
+                        id="receipt-items">
+                        <!-- Items will be injected here -->
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <span class="fs-5 fw-bold">Total Amount Paid</span>
+                        <span class="fs-3 fw-bold text-success" id="receipt-total">₹0</span>
+                    </div>
+
+                    <a href="../Home Page/index.html" class="btn btn-dark w-100 fw-bold py-3">Done</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../Shared/navbar.js"></script>
+    <script src="../Shared/cart.js"></script>
+    <script src="../Shared/loader.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

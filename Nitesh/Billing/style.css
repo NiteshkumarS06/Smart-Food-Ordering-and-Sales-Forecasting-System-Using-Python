@@ -1,0 +1,164 @@
+:root {
+    --mcd-red: #DA291C;
+    --mcd-yellow: #FFC72C;
+    --dark-bg: #000000;
+    --card-bg: #1a1a1a;
+    --text-primary: #ffffff;
+    --text-secondary: #b0b0b0;
+}
+
+body {
+    background-color: var(--dark-bg);
+    color: var(--text-primary);
+    font-family: 'Outfit', sans-serif;
+}
+
+.content-wrapper {
+    margin-top: 120px;
+    /* Increased margin to ensure no overlap with fixed header */
+    position: relative;
+    z-index: 10;
+}
+
+/* Premium Card Style */
+.billing-card {
+    background-color: var(--card-bg);
+    border: 1px solid #333;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease;
+    position: relative;
+    z-index: 20;
+}
+
+.billing-card:hover {
+    border-color: #444;
+}
+
+/* Form Inputs */
+.premium-input {
+    background-color: #0f0f0f;
+    border: 1px solid #333;
+    color: white;
+    padding: 12px 15px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    pointer-events: auto;
+    /* Ensure interactable */
+}
+
+.premium-input:focus {
+    background-color: #0f0f0f;
+    border-color: var(--mcd-yellow);
+    box-shadow: 0 0 10px rgba(255, 199, 44, 0.1);
+    color: white;
+}
+
+.premium-input::placeholder {
+    color: #555;
+}
+
+.form-label {
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+/* Custom Scrollbar for Items */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: #1a1a1a;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 3px;
+}
+
+/* Order Item Row */
+.order-item-row {
+    border-bottom: 1px solid #333;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+}
+
+.order-item-row:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+/* Payment Radio */
+.premium-radio {
+    position: relative;
+    /* CRITICAL: Constrains stretched-link to this box */
+}
+
+.premium-radio:hover {
+    background-color: #252525;
+    cursor: pointer;
+}
+
+.form-check-input:checked {
+    background-color: var(--mcd-yellow);
+    border-color: var(--mcd-yellow);
+}
+
+/* Buttons */
+.btn-place-order {
+    background-color: var(--mcd-yellow);
+    color: black;
+    border: none;
+    border-radius: 50px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-place-order:hover {
+    background-color: #e6b325;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(255, 199, 44, 0.3);
+}
+
+/* Text Colors */
+.text-gray {
+    color: var(--text-secondary) !important;
+}
+
+.text-yellow {
+    color: var(--mcd-yellow) !important;
+}
+
+/* UPI Modal Tabs */
+.premium-tab-btn {
+    color: #888;
+    background-color: transparent;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.premium-tab-btn:hover {
+    color: #ddd;
+}
+
+.premium-tab-btn.active {
+    background-color: #222 !important;
+    color: var(--mcd-yellow) !important;
+    font-weight: bold;
+}
+
+/* Receipt Card */
+.receipt-card {
+    background-color: #f8f9fa; /* Off-white for receipt */
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+}
+
+.border-dashed {
+    border-style: dashed !important;
+}
+
+.receipt-details span {
+    font-size: 0.95rem;
+}

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | McDonald's</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="admin-login.css">
+</head>
+
+<body>
+
+    <div class="login-container">
+        <div class="login-header">
+            <h2>Admin <span class="highlight">Login</span></h2>
+            <p>Access the administrative dashboard</p>
+        </div>
+
+        <form id="adminLoginForm">
+            <div class="form-group">
+                <label for="branch">Select Branch:</label>
+                <select id="branch" class="form-control" required>
+                    <option value="">select branch</option>
+                    <option value="c004">Chennai - Anna Nagar</option>
+                    <option value="coo1">Chennai - T Nagar</option>
+                    <option value="coo2">Chennai - ECR</option>
+                    <option value="coo3">Chennai - Mount Road</option>
+                </select>
+                <small class="error-msg">Please select a branch</small>
+            </div>
+
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" class="form-control" placeholder="Enter your username" required>
+                <small class="error-msg">Please enter a valid username</small>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" class="form-control" placeholder="Enter your password" required>
+                <small class="error-msg">Please enter a valid password</small>
+            </div>
+
+            <button type="submit" class="btn-submit">Login as Admin</button>
+        </form>
+
+        <div class="login-footer">
+            <p><a href="../Login/login.html">Back to User Login</a></p>
+        </div>
+    </div>
+    <script src="../Shared/loader.js"></script>
+    <script src="admin-login.js"></script>
+</body>
+
+</html>

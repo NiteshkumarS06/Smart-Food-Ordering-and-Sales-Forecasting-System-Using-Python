@@ -1,0 +1,62 @@
+:root {
+    --primary-yellow: #ffc72c;
+    --dark-bg: #1c1c1c;
+    --card-bg: #2a2a2a;
+    --text-white: #ffffff;
+    --text-gray: #b0b0b0;
+}
+
+body {
+    background-color: var(--dark-bg);
+    color: var(--text-white);
+    font-family: 'Outfit', sans-serif;
+}
+
+.text-yellow {
+    color: var(--primary-yellow) !important;
+}
+
+.text-gray {
+    color: var(--text-gray) !important;
+}
+
+.content-wrapper {
+    margin-top: 80px;
+    /* Offset for fixed navbar */
+}
+
+/* Ad Section Styling */
+.border-yellow {
+    border: 2px solid var(--primary-yellow);
+}
+
+.ad-section .card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ad-section .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(255, 199, 44, 0.2) !important;
+}
+
+/* Contact Cards */
+.bg-card {
+    background-color: var(--card-bg);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+}
+
+.bg-dark-soft {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.contact-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    border-color: var(--primary-yellow);
+}
+
+.contact-item:hover .icon-circle {
+    background-color: var(--primary-yellow);
+    color: var(--dark-bg);
+}

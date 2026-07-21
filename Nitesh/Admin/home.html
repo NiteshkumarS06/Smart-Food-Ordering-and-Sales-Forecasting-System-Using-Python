@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="./nav/navbar.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        .dashboard-container {
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .chart-container {
+            background-color: var(--card-bg);
+            border: 1px solid #333;
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 400px;
+            /* Fixed height for the pie chart */
+        }
+
+        #chart {
+            max-height: 100%;
+            max-width: 100%;
+        }
+
+        .header-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .food-card {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .food-card h4 {
+            margin: 0 0 10px 0;
+            font-size: 1.2rem;
+            color: var(--text-color);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+
+    
+
+    <div id="navbar-placeholder"></div>
+
+    
+
+    <!-- Orders Tab Content -->
+    <div class="dashboard-container" id="content-orders" style="display: block; padding-top: 2rem;">
+        <h2 class="section-title" style="padding: 0; margin-bottom: 2rem;">🍔 Live Incoming Orders</h2>
+        <div id="admin-orders-container"
+            style="color: white; padding: 2rem; background: var(--card-bg); border-radius: 16px; border: 1px solid #333; max-width: 600px; margin: 0 auto; text-align: center; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);">
+            <p style="color: #b0b0b0;">No active orders right now.</p>
+        </div>
+    </div>
+
+    <!-- Forecast Tab Content -->
+    <div class="dashboard-container" id="content-forecast" style="display: none; padding-top: 2rem;">
+        <div class="header-section">
+            <h2 class="section-title" style="padding: 0;">📊 Product Demand Forecast</h2>
+        </div>
+
+        <!-- Date Selector from style.css -->
+        <div class="date-selector-container" id="dateContainer"
+            style="margin-bottom: 2rem; border-radius: 12px; display: flex; align-items: center;"></div>
+
+        <!-- Chart -->
+        <div class="chart-container">
+            <canvas id="chart"></canvas>
+        </div>
+
+        <h3 class="section-title" style="padding: 0 0 1rem 0;">Demand Details</h3>
+
+        <!-- Cards -->
+        <div class="food-grid" id="grid" style="padding: 0;"></div>
+    </div>
+
+    <script>
+        // ================= TAB SHIFTING =================
+        function switchTab(tab) {
+            document.getElementById('content-forecast').style.display = tab === 'forecast' ? 'block' : 'none';
+            document.getElementById('content-orders').style.display = tab === 'orders' ? 'block' : 'none';
+
+            if (tab === 'forecast') {
+                document.getElementById('tab-forecast').style.background = 'var(--primary-yellow)';
+                document.getElementById('tab-forecast').style.color = 'black';
+                document.getElementById('tab-orders').style.background = 'transparent';
+                document.getElementById('tab-orders').style.color = 'var(--primary-yellow)';
+                document.getElementById('tab-orders').style.border = '1px solid var(--primary-yellow)';
+            } else {
+                document.getElementById('tab-orders').style.background = 'var(--primary-yellow)';
+                document.getElementById('tab-orders').style.color = 'black';
+                document.getElementById('tab-forecast').style.background = 'transparent';
+                document.getElementById('tab-forecast').style.color = 'var(--primary-yellow)';
+                document.getElementById('tab-forecast').style.border = '1px solid var(--primary-yellow)';
+            }
+        }
+
+        function logout() {
+    localStorage.removeItem("admin");
+    window.location.href = "admin-login.html";
+}
+
+        // ================= ADMIN ORDER SYNC =================
+        function pollOrders() {
+            const orderStr = localStorage.getItem('mcd_active_order');
+            const container = document.getElementById('admin-orders-container');
+
+            if (!orderStr) {
+                container.innerHTML = '<p style="color: #b0b0b0; font-size: 1.1rem; margin: 0;">No active orders right now.</p>';
+                return;
+            }
+
+            try {
+                const order = JSON.parse(orderStr);
+
+                let nextAction = "";
+                let actionBtn = "";
+
+                if (order.statusKey === "PENDING") {
+                    actionBtn = `<button style="background: var(--primary-yellow); color: black; border: none; padding: 12px; border-radius: 8px; width: 100%; font-size: 1.1rem; font-weight: bold; cursor: pointer; margin-top: 15px;" onclick="updateOrderStatus('PREPARING')">Accept Request</button>`;
+                } else if (order.statusKey === "PREPARING") {
+                    actionBtn = `<button style="background: var(--primary-yellow); color: black; border: none; padding: 12px; border-radius: 8px; width: 100%; font-size: 1.1rem; font-weight: bold; cursor: pointer; margin-top: 15px;" onclick="updateOrderStatus('PACKING')">Prepared / Start Packing</button>`;
+                } else if (order.statusKey === "PACKING") {
+                    actionBtn = `<button style="background: #03a9f4; color: white; border: none; padding: 12px; border-radius: 8px; width: 100%; font-size: 1.1rem; font-weight: bold; cursor: pointer; margin-top: 15px;" onclick="updateOrderStatus('READY')">Packed & Ready</button>`;
+                } else if (order.statusKey === "READY") {
+                    actionBtn = `<button style="background: #4caf50; color: white; border: none; padding: 12px; border-radius: 8px; width: 100%; font-size: 1.1rem; font-weight: bold; cursor: pointer; margin-top: 15px;" onclick="updateOrderStatus('DELIVERED')">Customer Takeaway</button>`;
+                } else {
+                    actionBtn = `<button style="background: #b0b0b0; color: black; border: none; padding: 12px; border-radius: 8px; width: 100%; font-size: 1.1rem; font-weight: bold; margin-top: 15px;" disabled>Order Delivered / Feedback Phase</button>`;
+                }
+
+                let itemsHtml = order.items.map(i => `<div style="display:flex; justify-content:space-between; margin-bottom:8px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 8px;"><span style="color:white; font-size: 1rem;"><span style="color:#b0b0b0;">${i.quantity}x</span> ${i.name}</span><span style="color:var(--primary-yellow); font-weight:bold;">₹${i.price * i.quantity}</span></div>`).join('');
+
+                container.innerHTML = `
+                    <div style="text-align: left;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; border-bottom: 1px solid #444; padding-bottom: 15px;">
+                            <h4 style="margin:0; color: #fff; font-size: 1.2rem;">Order ${order.id}</h4>
+                            <span style="background:rgba(255,199,44,0.2); padding: 5px 12px; border-radius: 20px; color:#ffc72c; font-weight:bold; font-size:0.8rem; letter-spacing: 1px;">${order.statusKey}</span>
+                        </div>
+                        <p style="color:#b0b0b0; font-size:0.9rem; margin-bottom: 15px;">Target Payment: <strong style="color:white;">${order.paymentMethod || 'Online'}</strong></p>
+                        
+                        <div style="background: #121212; padding: 15px; border-radius: 12px; margin-bottom: 15px;">
+                            ${itemsHtml}
+                        </div>
+                        
+                        ${actionBtn}
+                    </div>
+                `;
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        window.updateOrderStatus = function (newStatus) {
+            const orderStr = localStorage.getItem('mcd_active_order');
+            if (orderStr) {
+                let order = JSON.parse(orderStr);
+                order.statusKey = newStatus;
+                localStorage.setItem('mcd_active_order', JSON.stringify(order));
+                pollOrders(); // instantly refresh
+            }
+        };
+
+        setInterval(pollOrders, 1000);
+        pollOrders(); // Initial draw
+
+        function toggleDropdown() {
+            document.getElementById("dropdownMenu").classList.toggle("show");
+        }
+
+        // Close dropdown when clicking outside
+        window.onclick = function (event) {
+            if (!event.target.matches('.admin-logo')) {
+                var dropdowns = document.getElementsByClassName("dropdown-menu");
+                for (var i = 0; i < dropdowns.length; i++) {
+                    var openDropdown = dropdowns[i];
+                    if (openDropdown.classList.contains('show')) {
+                        openDropdown.classList.remove('show');
+                    }
+                }
+            }
+        }
+
+        let forecastData = [];
+        let chart = null;
+
+        // ================= FETCH DATA =================
+        async function loadForecastData() {
+            try {
+                // Remove debug URL in production, or keep it depending on usage
+                const res = await fetch("http://127.0.0.1:5000/api/forecast");
+                const data = await res.json();
+
+                console.log("API Data:", data); // debug
+
+                forecastData = data;
+
+                if (forecastData && forecastData.length > 0) {
+                    generateDates();
+                }
+
+            } catch (err) {
+                console.error("Error:", err);
+            }
+        }
+
+        // ================= DATE SELECTOR =================
+        function generateDates() {
+            const container = document.getElementById("dateContainer");
+            container.innerHTML = "";
+
+            const dates = [...new Set(forecastData.map(d => d.Date))];
+
+            dates.forEach((date, i) => {
+                const btn = document.createElement("div");
+                btn.className = "date-pill " + (i === 0 ? "active" : "");
+                btn.innerText = date;
+
+                btn.onclick = () => {
+                    document.querySelectorAll(".date-pill").forEach(b => b.classList.remove("active"));
+                    btn.classList.add("active");
+                    render(date);
+                };
+
+                container.appendChild(btn);
+            });
+
+            if (dates.length > 0) {
+                render(dates[0]);
+            }
+        }
+
+        // ================= RENDER =================
+        function render(date) {
+            const grid = document.getElementById("grid");
+            grid.innerHTML = "";
+
+            const filtered = forecastData.filter(d => d.Date === date);
+
+            // Sort by demand
+            filtered.sort((a, b) => b.Predicted_Demand - a.Predicted_Demand);
+
+            const labels = [];
+            const values = [];
+
+            filtered.forEach(item => {
+                labels.push(item.Product);
+                values.push(item.Predicted_Demand);
+
+                const card = document.createElement("div");
+                card.className = "food-card";
+
+                card.innerHTML = `
+                        <h4> ${item.Product}</h4>
+                            <p style="font-size:24px; color:var(--primary-color); font-weight: bold; margin: 0;">
+                                ${Math.round(item.Predicted_Demand)} <span style="font-size: 14px; font-weight: normal; color: #b0b0b0;">units</span>
+                            </p>
+                    `;
+
+                grid.appendChild(card);
+            });
+
+            updateChart(labels, values);
+        }
+
+        // ================= CHART =================
+        function updateChart(labels, data) {
+            const ctx = document.getElementById("chart");
+
+            if (chart) {
+                chart.destroy();
+            }
+
+            // A nice color palette for the Pie Chart
+            const backgroundColors = [
+                '#ffc72c', // Primary Yellow
+                '#ff5722', // Deep Orange
+                '#4caf50', // Green
+                '#03a9f4', // Light Blue
+                '#9c27b0', // Purple
+                '#e91e63', // Pink
+                '#f44336', // Red
+                '#00bcd4', // Cyan
+                '#8bc34a', // Light Green
+                '#ffeb3b', // Yellow
+                '#ff9800'  // Orange
+            ];
+
+            chart = new Chart(ctx, {
+                type: "pie",
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: "Predicted Demand",
+                        data: data,
+                        backgroundColor: backgroundColors,
+                        borderWidth: 2,
+                        borderColor: '#1a1a1a', // Match card background to look seamless
+                        hoverOffset: 10
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'right',
+                            labels: {
+                                color: '#ffffff',
+                                font: {
+                                    family: "'Outfit', sans-serif",
+                                    size: 14
+                                },
+                                padding: 20
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: '#121212',
+                            titleColor: '#ffc72c',
+                            bodyColor: '#ffffff',
+                            borderColor: '#333',
+                            borderWidth: 1,
+                            padding: 10,
+                            bodyFont: {
+                                family: "'Outfit', sans-serif",
+                                size: 14
+                            },
+                            callbacks: {
+                                label: function (context) {
+                                    return `  ${context.label}: ${Math.round(context.raw)} units`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // ================= INIT =================
+        loadForecastData();
+
+    </script>
+    <script src="./nav/navbar.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Table | Zenden Cafe</title>
+    <!-- Bootstrap CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="booking.css">
+    <link rel="stylesheet" href="../Shared/navbar.css">
+    <link rel="stylesheet" href="../Shared/floating_cart.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <!-- 🔵 NAVBAR -->
+        <div id="navbar-placeholder"></div>
+
+        <div class="sticky-header mt-2">
+            <h1 class="section-title">Reserve <span class="highlight">Your Table</span></h1>
+        </div>
+    </header>
+
+
+    <main class="booking-container">
+        <div class="floor-plan-section">
+            <div class="floor-plan-header">
+                <h2>Floor <span class="highlight">Plan</span></h2>
+                <div class="legend">
+                    <div class="legend-item"><span class="status-dot available"></span> Available</div>
+                    <div class="legend-item"><span class="status-dot selected"></span> Selected</div>
+                    <div class="legend-item"><span class="status-dot reserved"></span> Reserved</div>
+                    <button id="fullscreenBtn" class="btn-fullscreen">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                            class="bi bi-arrows-fullscreen" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd"
+                                d="M5.828 10.172a.5.5 0 0 0-.707 0l-4.096 4.096V11.5a.5.5 0 0 0-1 0v3.975a.5.5 0 0 0 .5.5H4.5a.5.5 0 0 0 0-1H1.732l4.096-4.096a.5.5 0 0 0 0-.707zm4.344 0a.5.5 0 0 1 .707 0l4.096 4.096V11.5a.5.5 0 0 1 1 0v3.975a.5.5 0 0 1-.5.5H11.5a.5.5 0 0 1 0-1h2.768l-4.096-4.096a.5.5 0 0 1 0-.707zm0-4.344a.5.5 0 0 0 0 .707l4.096 4.096V4.5a.5.5 0 0 0 1 0V.525a.5.5 0 0 0-.5-.5H11.5a.5.5 0 0 0 0 1h2.768l-4.096 4.096a.5.5 0 0 0 0 .707zm-4.344 0a.5.5 0 0 1-.707 0L1.025 1.732V4.5a.5.5 0 0 1-1 0V.525a.5.5 0 0 1 .5-.5H4.5a.5.5 0 0 1 0 1H1.732l4.096 4.096a.5.5 0 0 1 0 .707z" />
+                        </svg>
+                        Full Screen
+                    </button>
+                </div>
+            </div>
+
+            <div class="floor-plan-wrapper">
+                <button id="exitFullscreenBtn" class="btn-exit-fullscreen" title="Exit Full Screen">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+                        class="bi bi-x-lg" viewBox="0 0 16 16">
+                        <path
+                            d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z" />
+                    </svg>
+                </button>
+                <div class="restaurant-floor" id="floorPlan">
+                    <!-- Tables will be injected or hardcoded here -->
+                    <div class="dining-table circular t-1" data-table="1" data-seats="2">
+                        <div class="seats">
+                            <span class="seat"></span>
+                            <span class="seat"></span>
+                        </div>
+                        <div class="dining-table-surface">T1</div>
+                    </div>
+
+                    <div class="dining-table rectangular t-2" data-table="2" data-seats="4">
+                        <div class="seats">
+                            <span class="seat"></span>
+                            <span class="seat"></span>
+                            <span class="seat"></span>
+                            <span class="seat"></span>
+                        </div>
+                        <div class="dining-table-surface">T2</div>
+                    </div>
+
+                    <div class="dining-table circular t-3" data-table="3" data-seats="2">
+                        <div class="seats">
+                            <span class="seat"></span>
+                            <span class="seat"></span>
+                        </div>
+                        <div class="dining-table-surface">T3</div>
+                    </div>
+
+                    <div class="dining-table rectangular t-4" data-table="4" data-seats="6">
+                        <div class="seats">
+                            <span class="seat"></span>
+                            <span class="seat"></span>
+                            <span class="seat"></span>
+                            <span class="seat"></span>
+                            <span class="seat"></span>
+                            <span class="seat"></span>
+                        </div>
+                        <div class="dining-table-surface">T4</div>
+                    </div>
+
+                    <div class="dining-table circular t-5" data-table="5" data-seats="4">
+                        <div class="seats">
+                            <span class="seat"></span>
+                            <span class="seat"></span>
+                            <span class="seat"></span>
+                            <span class="seat"></span>
+                        </div>
+                        <div class="dining-table-surface">T5</div>
+                    </div>
+
+                    <div class="dining-table rectangular t-6" data-table="6" data-seats="4">
+                        <div class="seats">
+                            <span class="seat"></span>
+                            <span class="seat"></span>
+                            <span class="seat"></span>
+                            <span class="seat"></span>
+                        </div>
+                        <div class="dining-table-surface">T6</div>
+                    </div>
+
+                    <div class="dining-table circular t-7" data-table="7" data-seats="2">
+                        <div class="seats">
+                            <span class="seat"></span>
+                            <span class="seat"></span>
+                        </div>
+                        <div class="dining-table-surface">T7</div>
+                    </div>
+
+                    <div class="dining-table rectangular t-8" data-table="8" data-seats="4">
+                        <div class="seats">
+                            <span class="seat"></span>
+                            <span class="seat"></span>
+                            <span class="seat"></span>
+                            <span class="seat"></span>
+                        </div>
+                        <div class="dining-table-surface">T8</div>
+                    </div>
+
+                    <div class="dining-table circular t-9" data-table="9" data-seats="2">
+                        <div class="seats">
+                            <span class="seat"></span>
+                            <span class="seat"></span>
+                        </div>
+                        <div class="dining-table-surface">T9</div>
+                    </div>
+
+                    <div class="dining-table rectangular t-10" data-table="10" data-seats="6">
+                        <div class="seats">
+                            <span class="seat"></span>
+                            <span class="seat"></span>
+                            <span class="seat"></span>
+                            <span class="seat"></span>
+                            <span class="seat"></span>
+                            <span class="seat"></span>
+                        </div>
+                        <div class="dining-table-surface">T10</div>
+                    </div>
+
+                    <div class="dining-table circular t-11" data-table="11" data-seats="2">
+                        <div class="seats">
+                            <span class="seat"></span>
+                            <span class="seat"></span>
+                        </div>
+                        <div class="dining-table-surface">T11</div>
+                    </div>
+
+                    <div class="dining-table rectangular t-12" data-table="12" data-seats="4">
+                        <div class="seats">
+                            <span class="seat"></span>
+                            <span class="seat"></span>
+                            <span class="seat"></span>
+                            <span class="seat"></span>
+                        </div>
+                        <div class="dining-table-surface">T12</div>
+                    </div>
+
+                    <div class="dining-table circular t-13" data-table="13" data-seats="4">
+                        <div class="seats">
+                            <span class="seat"></span>
+                            <span class="seat"></span>
+                            <span class="seat"></span>
+                            <span class="seat"></span>
+                        </div>
+                        <div class="dining-table-surface">T13</div>
+                    </div>
+
+                    <div class="dining-table rectangular t-14" data-table="14" data-seats="6">
+                        <div class="seats">
+                            <span class="seat"></span>
+                            <span class="seat"></span>
+                            <span class="seat"></span>
+                            <span class="seat"></span>
+                            <span class="seat"></span>
+                            <span class="seat"></span>
+                        </div>
+                        <div class="dining-table-surface">T14</div>
+                    </div>
+
+                    <div class="dining-table circular t-15" data-table="15" data-seats="2">
+                        <div class="seats">
+                            <span class="seat"></span>
+                            <span class="seat"></span>
+                        </div>
+                        <div class="dining-table-surface">T15</div>
+                    </div>
+
+                    <div class="dining-table circular t-16" data-table="16" data-seats="2">
+                        <div class="seats">
+                            <span class="seat"></span>
+                            <span class="seat"></span>
+                        </div>
+                        <div class="dining-table-surface">T16</div>
+                    </div>
+
+                    <div class="dining-table rectangular t-17" data-table="17" data-seats="4">
+                        <div class="seats">
+                            <span class="seat"></span>
+                            <span class="seat"></span>
+                            <span class="seat"></span>
+                            <span class="seat"></span>
+                        </div>
+                        <div class="dining-table-surface">T17</div>
+                    </div>
+
+                    <div class="dining-table circular t-18" data-table="18" data-seats="4">
+                        <div class="seats">
+                            <span class="seat"></span>
+                            <span class="seat"></span>
+                            <span class="seat"></span>
+                            <span class="seat"></span>
+                        </div>
+                        <div class="dining-table-surface">T18</div>
+                    </div>
+
+                    <div class="dining-table rectangular t-19" data-table="19" data-seats="6">
+                        <div class="seats">
+                            <span class="seat"></span>
+                            <span class="seat"></span>
+                            <span class="seat"></span>
+                            <span class="seat"></span>
+                            <span class="seat"></span>
+                            <span class="seat"></span>
+                        </div>
+                        <div class="dining-table-surface">T19</div>
+                    </div>
+
+                    <div class="dining-table circular t-20" data-table="20" data-seats="2">
+                        <div class="seats">
+                            <span class="seat"></span>
+                            <span class="seat"></span>
+                        </div>
+                        <div class="dining-table-surface">T20</div>
+                    </div>
+                </div>
+            </div>
+            <p class="booking-note">*a person can book only one table at a time</p>
+        </div>
+
+        <aside class="booking-sidebar">
+            <div class="booking-form-card">
+                <h3>Reservation <span class="highlight">Details</span></h3>
+                <form id="bookingForm">
+                    <div class="form-group">
+                        <label for="date">Date</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="time">Time</label>
+                        <select id="time" required>
+                            <option value="" disabled selected>Select Time</option>
+                            <option value="12:00">12:00 PM</option>
+                            <option value="13:00">01:00 PM</option>
+                            <option value="14:00">02:00 PM</option>
+                            <option value="15:00">03:00 PM</option>
+                            <option value="16:00">04:00 PM</option>
+                            <option value="17:00">05:00 PM</option>
+                            <option value="18:00">06:00 PM</option>
+                            <option value="19:00">07:00 PM</option>
+                            <option value="20:00">08:00 PM</option>
+                            <option value="21:00">09:00 PM</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="guests">Guests</label>
+                        <input type="number" id="guests" min="1" max="10" placeholder="Number of guests" required>
+                    </div>
+
+                    <div class="selection-summary" id="selectionSummary">
+                        <p>No table selected</p>
+                    </div>
+
+                    <button type="submit" class="btn-confirm" id="confirmBtn" disabled>Confirm Booking</button>
+                </form>
+            </div>
+        </aside>
+    </main>
+
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <div class="success-icon">✓</div>
+            <h2>Booking Confirmed!</h2>
+            <p>Your table has been reserved successfully.</p>
+            <button class="btn-close" onclick="closeModal()">Great!</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../Shared/navbar.js"></script>
+    <script src="../Shared/cart.js"></script>
+    <script src="../Shared/floating_cart.js"></script>
+    <script src="booking.js"></script>
+</body>
+
+</html>

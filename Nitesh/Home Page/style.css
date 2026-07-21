@@ -1,0 +1,183 @@
+/* Existing Styles (Preserved) */
+body {
+  background-color: #121212;
+  color: white;
+  font-family: 'Outfit', sans-serif;
+}
+
+.text-yellow {
+  color: #ffc72c !important;
+}
+
+.text-gray {
+  color: #b0b0b0 !important;
+}
+
+.bg-dark {
+  background-color: #1c1c1c !important;
+}
+
+/* Service Options Container */
+.service-options-container {
+  background: linear-gradient(145deg, #1e1e1e, #2a2a2a);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.custom-select {
+  height: 50px;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.custom-select:focus {
+  box-shadow: 0 0 0 2px rgba(255, 199, 44, 0.5);
+  border-color: #ffc72c;
+}
+
+.service-toggle-group {
+  background-color: #111 !important;
+}
+
+.btn-toggle {
+  color: #888;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.btn-toggle:hover {
+  color: white;
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.btn-toggle.active {
+  background-color: #ffc72c;
+  color: #000;
+  box-shadow: 0 4px 10px rgba(255, 199, 44, 0.3);
+}
+
+/* Carousel */
+/* .carousel-item img {
+  height: 400px;
+  object-fit: cover;
+  border-radius: 12px;
+} */
+
+/* TOP carousel */
+#carouselExampleAutoplaying .carousel-item {
+  height: 400px;
+}
+
+#carouselExampleAutoplaying .carousel-item img {
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 🔥 BOTTOM carousel (bigger) */
+#bottomCarousel .carousel-item {
+  height: 550px;   /* 🔥 increase here */
+}
+
+#bottomCarousel .carousel-item img {
+  height: 100%;
+  object-fit: cover;
+}
+
+.carousel-items img {
+  height: 500px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* Deal Cards */
+.deal-card {
+  background-color: #242424;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.deal-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+  border-color: #ffc72c;
+}
+
+.nav-pills .nav-link {
+  color: #b0b0b0;
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.nav-pills .nav-link.active {
+  background-color: #ffc72c !important;
+  color: black !important;
+  font-weight: 700;
+}
+
+/* Order Now Button */
+.btn-order {
+  background-color: #ffc72c !important;
+  color: black !important;
+  border: none;
+  font-weight: 700;
+  transition: all 0.3s ease;
+}
+
+.btn-order:hover {
+  background-color: #e6b325 !important;
+  transform: scale(1.05);
+  box-shadow: 0 4px 15px rgba(255, 199, 44, 0.4);
+}
+
+/* compact Premium Cards for Home Page */
+.mcd-card-mini {
+  background: #1a1a1a !important;
+  border: 1px solid #333 !important;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  height: 320px !important;
+  /* Reduced for a more compact look */
+  display: flex;
+  flex-direction: column;
+}
+
+.mcd-card-mini:hover {
+  transform: translateY(-5px);
+  border-color: #ffc72c !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.mcd-mini-image-wrap {
+  width: 100%;
+  /* Increased height for better framing */
+  background: #252525;
+  overflow: hidden;
+  position: relative;
+}
+
+.mcd-mini-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  /* Ensure the center of the food is always visible */
+  transition: transform 0.5s ease;
+}
+
+.mcd-card-mini:hover .mcd-mini-img {
+  transform: scale(1.1);
+}
+
+/* Tab Deal Cards Enhancement */
+.tab-pane .deal-card {
+  /* Ensure existing deal cards also get the premium look */
+  background: #1a1a1a !important;
+  border: 1px solid #333 !important;
+}
+
+/* Section Title Fix */
+h2.text-center,
+h3.fw-bold {
+  letter-spacing: -1px;
+}

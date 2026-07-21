@@ -1,0 +1,350 @@
+:root {
+    --primary-color: #ffc72c;
+    /* Yellow accent */
+    --secondary-color: #1c1c1c;
+    /* Dark background */
+    --accent-color: #ffc72c;
+    --text-color: #ffffff;
+    /* White text */
+    --background-color: #121212;
+    /* Black background */
+    --card-bg: #1a1a1a;
+    /* Dark card background */
+    --font-main: 'Outfit', sans-serif;
+}
+
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-main);
+    background-color: var(--background-color);
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #1c1c1c;
+    /* Using secondary color */
+    color: var(--primary-color);
+
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* Admin Dropdown */
+.admin-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.admin-logo {
+    width: 42px;
+    height: 42px;
+    background-color: var(--primary-color);
+    color: black;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.admin-logo:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(255, 199, 44, 0.4);
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 55px;
+    background-color: var(--card-bg);
+    min-width: 220px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+    border: 1px solid #333;
+    border-radius: 8px;
+    z-index: 1000;
+    padding: 0.5rem 0;
+    flex-direction: column;
+}
+
+.dropdown-menu.show {
+    display: flex;
+}
+
+.dropdown-item {
+    padding: 12px 20px;
+    color: var(--text-color);
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    font-size: 0.95rem;
+}
+
+.dropdown-item strong {
+    margin-bottom: 2px;
+    color: white;
+}
+
+.dropdown-item span {
+    color: #b0b0b0;
+    font-size: 0.85em;
+}
+
+.dropdown-item:hover {
+    background-color: #242424;
+}
+
+.dropdown-item.logout-action {
+    color: #ff4d4d;
+    font-weight: bold;
+    align-items: center;
+    justify-content: center;
+}
+
+.dropdown-item.logout-action:hover {
+    background-color: rgba(255, 77, 77, 0.1);
+}
+
+.dropdown-divider {
+    height: 1px;
+    background-color: #333;
+    margin: 4px 0;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+}
+
+/* Login Card */
+.login-card {
+    background-color: var(--card-bg);
+    padding: 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text-color);
+}
+
+input,
+select {
+    padding: 0.75rem;
+    background-color: #242424;
+    color: #ffffff;
+    border: 1px solid #333;
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    box-shadow: 0 0 0 2px rgba(255, 199, 44, 0.5);
+    border-color: var(--accent-color);
+}
+
+.loginBtn {
+    background-color: var(--primary-color);
+    color: black;
+    border: none;
+    padding: 0.75rem;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+
+.loginBtn:hover {
+    background-color: #e6b325;
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(255, 199, 44, 0.4);
+}
+
+.loginBtn:active {
+    transform: scale(0.98);
+}
+
+/* Home Page Specifics */
+.date-selector-container {
+    padding: 1rem 2rem;
+    overflow-x: auto;
+    white-space: nowrap;
+    background-color: var(--secondary-color);
+    border-bottom: 1px solid #333;
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    scrollbar-width: none;
+    /* Firefox */
+}
+
+.date-selector-container::-webkit-scrollbar {
+    display: none;
+}
+
+.date-pill {
+    display: inline-block;
+    padding: 0.5rem 1.5rem;
+    margin-right: 1rem;
+    background-color: #242424;
+    border-radius: 20px;
+    border: 1px solid #333;
+    color: #b0b0b0;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+.date-pill.active,
+.date-pill:hover {
+    background-color: var(--primary-color);
+    color: black;
+    font-weight: 700;
+    border-color: var(--primary-color);
+    box-shadow: 0 4px 10px rgba(255, 199, 44, 0.3);
+}
+
+.section-title {
+    padding: 1.5rem 2rem 0.5rem;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--text-color);
+    letter-spacing: -1px;
+}
+
+.food-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    padding: 1rem 2rem 2rem;
+}
+
+.food-card {
+    background-color: var(--card-bg);
+    border: 1px solid #333;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.food-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+    border-color: var(--primary-color);
+}
+
+.food-image {
+    width: 100%;
+    height: 180px;
+    background-color: #252525;
+    object-fit: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #888;
+}
+
+.food-info {
+    padding: 1rem;
+}
+
+.food-name {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--text-color);
+}
+
+.food-price {
+    font-size: 1rem;
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+/* Utilities */
+.hidden {
+    display: none !important;
+}
+
+.center-btn-container {
+    display: flex;
+    justify-content: center;
+    padding: 1rem 0 3rem;
+}
+
+.show-all-btn {
+    background-color: transparent;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    padding: 0.75rem 2rem;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.show-all-btn:hover {
+    background-color: var(--primary-color);
+    color: black;
+    box-shadow: 0 4px 15px rgba(255, 199, 44, 0.4);
+}
+
+.logout-btn {
+    background-color: transparent;
+    border: 1px solid #333;
+    color: var(--text-color);
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}

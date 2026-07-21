@@ -1,0 +1,97 @@
+/* Navbar Styles extracted for shared use */
+:root {
+    --primary-red: #da291c;
+    --primary-yellow: #ffc72c;
+    --dark-bg: #1c1c1c;
+    --card-bg: #2a2a2a;
+    --text-white: #ffffff;
+    --text-gray: #b0b0b0;
+    --veg-green: #00a000;
+    --non-veg-red: #d00000;
+    --transition-speed: 0.3s;
+    --font-main: "Outfit", sans-serif;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 8px 16px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 16px 24px rgba(0, 0, 0, 0.6);
+}
+
+/* Header & Nav */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--dark-bg);
+    display: flex;
+    flex-direction: column;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    padding-bottom: 10px;
+    height: auto;
+    border-bottom: none;
+}
+
+/* Navbar Customization */
+.navbar {
+    background-color: var(--dark-bg) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 0.5rem 5% !important;
+}
+
+.navbar-brand {
+    font-family: "Outfit", sans-serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--text-white) !important;
+}
+
+.nav-link {
+    color: var(--text-gray) !important;
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    padding: 0.5rem 1rem !important;
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--primary-yellow) !important;
+}
+
+.nav-link.active {
+    font-weight: 700;
+}
+
+.dropdown-menu-dark {
+    background-color: #242424;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dropdown-item {
+    color: var(--text-gray);
+}
+
+.dropdown-item:hover {
+    background-color: rgba(255, 199, 44, 0.1);
+    color: var(--primary-yellow);
+}
+
+/* Ensure sticky header (filters) aligns properly */
+.sticky-header {
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Center the title */
+    width: 100%;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    color: var(--text-white);
+    font-weight: 800;
+    margin: 0;
+    text-align: center;
+}
